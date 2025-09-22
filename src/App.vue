@@ -1,9 +1,24 @@
-<script setup>
-import HelloWorld from './components/HelloWorld.vue'
-</script>
-
 <template>
-  <h1>Hello world</h1>
+  <div class="columns is-gapless has-background-lightk has-text-black">
+    <Sidebar />
+    <main class="column p-5">
+      <Navbar @filter="currentCategory = $event" />
+      <VideoGrid :category="currentCategory" />
+    </main>
+  </div>
 </template>
 
+<script setup>
+import { ref } from 'vue'
+import Navbar from './components/Navbar.vue'
+import Sidebar from './components/sidebar.vue'
+import VideoGrid from './components/Videogrid.vue'
 
+const currentCategory = ref('All')
+</script>
+
+<style>
+body {
+  margin: 0;
+}
+</style>
